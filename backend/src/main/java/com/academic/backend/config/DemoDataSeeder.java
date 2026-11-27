@@ -26,6 +26,7 @@ public class DemoDataSeeder implements CommandLineRunner {
         String passwordHash = passwordEncoder.encode("admin123");
 
         // 1. USERS
+        upsertUser("00000000-0000-0000-0000-000000000001", "Admin User", "admin@academic.com", passwordHash, "ADMIN", "https://ui-avatars.com/api/?name=Admin+User&background=000000&color=fff");
         upsertUser("11111111-1111-1111-1111-111111111111", "Teacher Teacher", "teacher@academic.com", passwordHash, "TEACHER", "https://ui-avatars.com/api/?name=Teacher+Teacher&background=1976D2&color=fff");
         upsertUser("22222222-2222-2222-2222-222222222222", "Rami Khalfaoui", "rami.khalfaoui@student.fsm.tn", passwordHash, "STUDENT", "https://ui-avatars.com/api/?name=Rami+Khalfaoui&background=4CAF50&color=fff");
         upsertUser("33333333-3333-3333-3333-333333333333", "Sara Trabelsi", "sara.trabelsi@student.fsm.tn", passwordHash, "STUDENT", "https://ui-avatars.com/api/?name=Sara+Trabelsi&background=FF9800&color=fff");
