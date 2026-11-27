@@ -10,11 +10,10 @@ COPY frontend/ ./
 RUN npm run build -- --configuration production
 
 # Stage 2: Build Spring Boot Backend with embedded Frontend static assets
-FROM eclipse-temurin:21-jdk-alpine AS backend-builder
+FROM maven:3.9-eclipse-temurin-21-alpine AS backend-builder
 WORKDIR /app/backend
-COPY backend/.mvn .mvn
-COPY backend/mvnw backend/pom.xml ./
-RUN chmod +x ./mvnw && ./mvnw dependency:go-offline -B || true
+COPY backend/pom.xml ./
+RUN mvn dependency:go-offline -B || true
 
 # Copy backend source
 COPY backend/src ./src
@@ -23,7 +22,7 @@ COPY backend/src ./src
 COPY --from=frontend-builder /app/frontend/dist/frontend/browser/ ./src/main/resources/static/
 
 # Build Spring Boot executable JAR
-RUN ./mvnw clean package -DskipTests -B
+RUN mvn clean package -DskipTests -B
 
 # Stage 3: Minimal Production Runtime
 FROM eclipse-temurin:21-jre-alpine

@@ -1,0 +1,16 @@
+.git
+.github
+.agent
+.agents
+.claude
+.gemini
+.impeccable
+target
+**/target
+dist
+**/dist
+node_modules
+**/node_modules
+.angular
+**/.angular
+*.log

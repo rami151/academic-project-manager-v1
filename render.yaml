@@ -2,6 +2,7 @@ databases:
   - name: academic-db
     databaseName: academic_db
     user: academic_user
+    region: frankfurt
     plan: free
 
 services:
@@ -9,6 +10,7 @@ services:
     name: academic-project-manager
     runtime: docker
     dockerfilePath: ./Dockerfile
+    region: frankfurt
     plan: free
     envVars:
       - key: DATABASE_URL
