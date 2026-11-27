@@ -34,7 +34,7 @@ public class GeminiService {
     private final RestTemplate restTemplate;
     private final ObjectMapper objectMapper;
 
-    @Value("${groq.api.key}")
+    @Value("${groq.api.key:${GROQ_API_KEY:}}")
     private String apiKey;
 
     @Value("${groq.api.base-url:https://api.groq.com/openai/v1}")

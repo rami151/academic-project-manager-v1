@@ -33,6 +33,6 @@ build/
 .vscode/
 
 
-application.yml 
+# Local configuration files
 application-local.yml
 .env
