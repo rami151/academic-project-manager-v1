@@ -139,6 +139,16 @@ export class AiReviewDialogComponent implements OnInit, OnDestroy {
     return this.tasks.length > 0 && this.tasks.every(t => t.selected);
   }
 
+  get selectedCount(): number {
+    return this.tasks.filter(t => t.selected).length;
+  }
+
+  get selectedEstimatedDays(): number {
+    return this.tasks
+      .filter(t => t.selected)
+      .reduce((sum, t) => sum + (Number(t.estimatedDays) || 0), 0);
+  }
+
   removeTask(index: number): void {
     this.tasks.splice(index, 1);
     this.cdr.markForCheck();
@@ -146,6 +156,10 @@ export class AiReviewDialogComponent implements OnInit, OnDestroy {
 
   onCancel(): void {
     this.dialogRef.close(false);
+  }
+
+  importSelectedTasks(): void {
+    this.importSelected();
   }
 
   importSelected(): void {

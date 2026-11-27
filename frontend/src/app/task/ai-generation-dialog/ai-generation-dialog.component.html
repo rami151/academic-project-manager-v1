@@ -1,76 +1,97 @@
-<div class="p-8 bg-gradient-to-br from-neutral-50 to-neutral-100 rounded-3xl border border-neutral-200 shadow-2xl overflow-hidden relative max-w-lg mx-auto">
-  <!-- Decorative Background Blobs -->
-  <div class="absolute -top-32 -right-32 w-80 h-80 bg-primary-200/40 rounded-full blur-[80px] z-[-10]"></div>
-  <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-secondary-200/40 rounded-full blur-[80px] z-[-10]"></div>
-
-  <div class="flex justify-between items-start mb-8">
-    <div class="space-y-1">
-      <h2 class="text-2xl font-bold text-neutral-900 flex items-center gap-2">
-        <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+<div class="bg-white border border-slate-200 rounded-xl shadow-xl max-w-lg mx-auto p-6 overflow-hidden">
+  <!-- Header -->
+  <div class="flex justify-between items-start mb-5 pb-4 border-b border-slate-100">
+    <div>
+      <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
         </svg>
-        Générer avec l'IA
+        Décomposer le projet avec l'IA
       </h2>
-      <p class="text-neutral-600 text-sm">Décrivez votre projet et laissez l'IA organiser vos tâches</p>
+      <p class="text-xs text-slate-500 mt-1">L'IA analyse le sujet et produit des tâches concrètes et estimées.</p>
     </div>
-    <button (click)="onCancel()" class="p-2 hover:bg-white/50 rounded-xl transition-all hover:rotate-90">
-      <svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <button (click)="onCancel()" class="p-1 text-slate-400 hover:text-slate-700 rounded transition-colors" aria-label="Fermer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
       </svg>
     </button>
   </div>
 
-  <form (ngSubmit)="generate()" class="space-y-6">
+  <form (ngSubmit)="generate()" class="space-y-4">
     <div>
-      <label class="block text-sm font-semibold text-neutral-700 mb-3 ml-1">De quoi parle votre projet ?</label>
+      <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+        Description ou cahier des charges
+      </label>
       <textarea 
         [(ngModel)]="description" 
         name="description"
         rows="5"
-        placeholder="Ex: Un projet de développement web utilisant Angular et Spring Boot. Nous devons implémenter l'authentification, le CRUD des utilisateurs et un tableau de bord..."
-        class="w-full px-5 py-4 bg-white/60 backdrop-blur-md border border-neutral-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all shadow-inner hover:bg-white resize-none text-neutral-800 placeholder-neutral-400"
-        [class.border-danger-500]="formErrors.description"
+        placeholder="Ex: Système de gestion de laboratoire académique avec Spring Boot et Angular. Authentification JWT, attribution d'équipements, réservations de créneaux et notifications en temps réel..."
+        class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-none leading-relaxed"
+        [class.border-red-500]="formErrors.description"
       ></textarea>
-      <div class="flex justify-between mt-2 px-1">
+      <div class="flex justify-between items-center mt-1.5 text-[11px]">
         @if (formErrors.description) {
-          <p class="text-danger-600 text-xs flex items-center gap-1">
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <span class="text-red-600 font-medium">
             {{ formErrors.description }}
-          </p>
+          </span>
+        } @else {
+          <span class="text-slate-400">Minimum 20 caractères</span>
         }
-        <p class="text-[10px] font-medium text-neutral-400 ml-auto italic">Minimum 20 caractères</p>
+        <span class="font-mono tabular-nums text-slate-400">{{ description.length }} chars</span>
+      </div>
+
+      <!-- Quick Academic Prompts -->
+      <div class="mt-3">
+        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Suggestions académiques</p>
+        <div class="flex flex-wrap gap-1.5">
+          @for (prompt of quickPrompts; track prompt.label) {
+            <button 
+              type="button" 
+              (click)="applyPrompt(prompt.text)"
+              class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200/80 active:bg-slate-200 text-slate-700 text-[11px] rounded border border-slate-200 transition-colors"
+            >
+              {{ prompt.label }}
+            </button>
+          }
+        </div>
       </div>
     </div>
 
     @if (error) {
-      <div class="bg-danger-50 border border-danger-200 rounded-xl p-4 text-danger-700 text-xs flex items-center gap-3 animate-shake">
-        <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-xs flex items-center gap-2">
+        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
         <span>{{ error }}</span>
       </div>
     }
 
     <!-- Actions -->
-    <div class="flex flex-col gap-3 pt-4">
+    <div class="pt-2 space-y-2">
       <button 
         type="submit"
         [disabled]="loading || description.length < 20"
-        class="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-bold rounded-2xl hover:shadow-xl hover:shadow-primary-100 hover:-translate-y-1 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 group"
+        class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm"
       >
         @if (loading) {
-          <div class="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
-          <span>Analyse en cours...</span>
+          <div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+          <span>Génération en cours...</span>
         } @else {
-          <svg class="w-5 h-5 group-hover:animate-pulse" fill="currentColor" viewBox="0 0 20 20"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span>Générer mes tâches</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span>Générer les tâches</span>
         }
       </button>
+
       <button 
         type="button" 
         (click)="onCancel()"
-        class="w-full py-3 text-sm font-semibold text-neutral-500 hover:text-neutral-800 transition-colors"
+        class="w-full py-2 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors"
       >
-        Peut-être plus tard
+        Annuler
       </button>
     </div>
   </form>
-</div>
+</div>

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T15:41:00Z",
+  "title": "Design System: Academic Project Manager",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Cobalt Primary",
+        "canonical": "#2563eb",
+        "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#eff6ff"]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Paper Slate Ground",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      },
+      "neutral-surface": {
+        "role": "neutral",
+        "displayName": "Pure Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#475569", "#94a3b8", "#cbd5e1", "#f1f5f9", "#ffffff"]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline Slate Border",
+        "canonical": "#e2e8f0",
+        "tonalRamp": ["#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary Black",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines and manifesto copy only." },
+      "headline": { "displayName": "Headline", "purpose": "Page titles and primary section headers." },
+      "title": { "displayName": "Title", "purpose": "Column titles, dialog headers, and section groupings." },
+      "body": { "displayName": "Body", "purpose": "Task descriptions, comments, and documentation (65-75ch)." },
+      "label": { "displayName": "Label", "purpose": "Monospaced status badges, priority tags, and tabular estimates." }
+    },
+    "shadows": [
+      { "name": "ambient-card", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Subtle resting depth for cards." },
+      { "name": "flight-preview", "value": "0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08)", "purpose": "Elevated flight elevation during drag-and-drop." },
+      { "name": "modal-depth", "value": "0 25px 50px -12px rgba(15, 23, 42, 0.25)", "purpose": "Focus elevation for modal dialogs." }
+    ],
+    "motion": [
+      { "name": "ease-drag", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Physical transition for drag reordering (180ms)." },
+      { "name": "ease-interactive", "value": "ease-out", "purpose": "Default hover and state transition (150ms)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Standard high-contrast primary action button for task creation and workflow submission.",
+      "html": "<button class=\"ds-btn-primary\">CRÉER LA TÂCHE</button>",
+      "css": ".ds-btn-primary { background: #2563eb; color: #ffffff; padding: 8px 16px; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 8px; border: none; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-primary:hover { background: #1d4ed8; } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Subtle boundary action button for cancellation and secondary workflows.",
+      "html": "<button class=\"ds-btn-secondary\">ANNULER</button>",
+      "css": ".ds-btn-secondary { background: #ffffff; color: #475569; padding: 8px 16px; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-btn-secondary:hover { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }"
+    },
+    {
+      "name": "Task Card",
+      "kind": "card",
+      "refersTo": "card-task",
+      "description": "Tactile academic work unit card displaying priority, title, estimates, and assignee.",
+      "html": "<div class=\"ds-card-task\"><div class=\"ds-card-header\"><span class=\"ds-badge-high\">HAUTE</span><span class=\"ds-tabular-days\">3j</span></div><h4 class=\"ds-card-title\">Schéma relationnel & Migrations Flyway</h4><div class=\"ds-card-footer\"><span class=\"ds-due-date\">12/06/2025</span><div class=\"ds-assignee\"><span class=\"ds-avatar\">R</span><span>Rami K.</span></div></div></div>",
+      "css": ".ds-card-task { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-family: Inter, system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: border-color 150ms ease-out, box-shadow 150ms ease-out; cursor: pointer; } .ds-card-task:hover { border-color: #cbd5e1; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); } .ds-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .ds-badge-high { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; } .ds-tabular-days { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums; } .ds-card-title { font-size: 13px; font-weight: 600; color: #0f172a; margin: 0 0 10px 0; line-height: 1.35; } .ds-card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 8px; font-size: 11px; font-family: ui-monospace, monospace; } .ds-due-date { color: #64748b; font-variant-numeric: tabular-nums; } .ds-assignee { display: flex; align-items: center; gap: 4px; color: #475569; } .ds-avatar { width: 18px; height: 18px; background: #0f172a; color: #fff; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Standard high-contrast input field with accessible focus ring.",
+      "html": "<input type=\"text\" class=\"ds-input-text\" placeholder=\"Intitulé de la tâche...\">",
+      "css": ".ds-input-text { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #0f172a; outline: none; width: 100%; box-sizing: border-box; transition: border-color 150ms, box-shadow 150ms; } .ds-input-text:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15); } .ds-input-text::placeholder { color: #94a3b8; }"
+    },
+    {
+      "name": "Priority Chip",
+      "kind": "chip",
+      "refersTo": "chip-priority",
+      "description": "Double-encoded priority indicator with tabular mono text and matching perimeter border.",
+      "html": "<span class=\"ds-chip-priority ds-chip-high\">HAUTE</span>",
+      "css": ".ds-chip-priority { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; display: inline-block; } .ds-chip-high { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; } .ds-chip-medium { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; } .ds-chip-low { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }"
+    },
+    {
+      "name": "Kanban Column Well",
+      "kind": "custom",
+      "refersTo": "column-kanban",
+      "description": "Operational column dropwell with column title and tabular task counters.",
+      "html": "<div class=\"ds-col-well\"><div class=\"ds-col-header\"><div class=\"ds-col-title-wrap\"><span class=\"ds-status-dot\"></span><span class=\"ds-col-title\">EN COURS</span></div><span class=\"ds-col-pill\">3 · 8j</span></div></div>",
+      "css": ".ds-col-well { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-family: Inter, system-ui, sans-serif; } .ds-col-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; } .ds-col-title-wrap { display: flex; align-items: center; gap: 6px; } .ds-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2563eb; display: inline-block; } .ds-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; } .ds-col-pill { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 4px; padding: 2px 6px; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Swiss Academic Atelier",
+    "overview": "Academic Project Manager's visual language is rooted in the Swiss typographic tradition: rigorous baseline alignment, disciplined negative space, high-contrast information density, and unambiguous functional utility. Designed specifically for university students executing graduation capstones (PFE/PFA) and supervising faculty, it replaces commercial clutter with academic clarity.\n\nThe aesthetic treats the interface as a physical research workshop. The ground is warm paper slate, the content is set in deep ink black, and primary interactions are unified through an authoritative cobalt blue accent. The design system explicitly rejects the generic tropes of modern 'AI dashboards': there are no decorative background blur blobs, no gradient text fills, no one-sided card accent bars, and no non-standard offset shadows.",
+    "keyCharacteristics": [
+      "High-density information architecture with strict vertical rhythm and clear visual hierarchies.",
+      "Single authoritative cobalt accent (#2563eb) reserved strictly for interactive actions and active state indicators.",
+      "Full 1px perimeter hairline boundaries (#e2e8f0), refusing arbitrary border asymmetries.",
+      "Tabular numeral lining (tabular-nums) for all academic estimates, duration metrics, and sprint percentages.",
+      "Zero generic AI slop: no gradient text, no blurred background blobs, and no decorative eyebrow kickers."
+    ],
+    "rules": [
+      {
+        "name": "The 10% Cobalt Rule",
+        "body": "The primary accent is used on ≤10% of any given screen. Its rarity is what gives it authority.",
+        "section": "colors"
+      },
+      {
+        "name": "The Double-Encoded Status Rule",
+        "body": "Semantic status indicators must never rely on color alone; every state is double-encoded with clear text labels and 1px perimeter borders.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every number, duration estimate, percentage, and date format must render with tabular-nums lining figures to preserve vertical alignment.",
+        "section": "typography"
+      },
+      {
+        "name": "The Solid Text Rule",
+        "body": "Gradient text (bg-clip-text) is strictly prohibited. Every character renders in solid, accessible ink.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest with 1px hairline perimeter boundaries. Elevation appears only as a response to drag, hover, or modal focus.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use tabular numbers (tabular-nums) for all estimates, dates, percentages, and metrics.",
+      "Do use full 1px perimeter borders (border border-slate-200) to separate content areas.",
+      "Do keep text contrast high (at least 4.5:1 for body and 3:1 for large text).",
+      "Do restrict the cobalt blue accent (#2563eb) to interactive or active elements.",
+      "Do double-encode all status and priority states with both color and clear text labels."
+    ],
+    "donts": [
+      "Don't use decorative colored blur blobs or glassmorphic blur effects.",
+      "Don't use gradient text (bg-clip-text) or multi-stop gradient card backgrounds.",
+      "Don't use one-sided border bars (border-l-4).",
+      "Don't use kicker/eyebrow pills above page headings.",
+      "Don't use universal CSS transitions (* { transition: ... }) that cause layout stutter during drag-and-drop."
+    ]
+  }
+}

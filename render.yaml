@@ -1,0 +1,21 @@
+databases:
+  - name: academic-db
+    databaseName: academic_db
+    user: academic_user
+    plan: free
+
+services:
+  - type: web
+    name: academic-project-manager
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: academic-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false

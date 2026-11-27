@@ -6,9 +6,9 @@ services:
     image: postgres:16-alpine
     container_name: academic_db
     environment:
-      POSTGRES_DB: academic_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-academic_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     ports:
       - "5432:5432"
     volumes:
@@ -21,7 +21,44 @@ services:
       timeout: 5s
       retries: 5
 
-  # pgAdmin (Database GUI)
+  # Spring Boot Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: academic_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-academic_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      GROQ_API_KEY: ${GROQ_API_KEY:-gsk_placeholder}
+    ports:
+      - "8080:8080"
+    volumes:
+      - upload_data:/app/uploads
+    networks:
+      - academic_network
+
+  # Angular Frontend (Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: academic_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - academic_network
+
+  # pgAdmin (Database GUI - optional for demo)
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: academic_pgadmin
@@ -37,6 +74,7 @@ services:
 
 volumes:
   postgres_data:
+  upload_data:
 
 networks:
   academic_network:

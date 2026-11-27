@@ -17,11 +17,11 @@ export class TaskCardComponent {
 
   get priorityClass(): string {
     const classes: Record<Priority, string> = {
-      'HIGH': 'bg-danger-100 text-danger-700',
-      'MEDIUM': 'bg-warning-100 text-warning-700',
-      'LOW': 'bg-success-100 text-success-700'
+      'HIGH': 'bg-red-50 text-red-700 border-red-200',
+      'MEDIUM': 'bg-amber-50 text-amber-700 border-amber-200',
+      'LOW': 'bg-emerald-50 text-emerald-700 border-emerald-200'
     };
-    return classes[this.task.priority];
+    return classes[this.task.priority] || 'bg-slate-50 text-slate-700 border-slate-200';
   }
 
   get isOverdue(): boolean {
@@ -35,7 +35,7 @@ export class TaskCardComponent {
       'MEDIUM': 'Moyenne',
       'LOW': 'Basse'
     };
-    return labels[this.task.priority];
+    return labels[this.task.priority] || this.task.priority;
   }
 
   navigateToDetail(): void {

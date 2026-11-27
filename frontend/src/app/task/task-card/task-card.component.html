@@ -1,51 +1,81 @@
 <div 
-  class="bg-white rounded-xl shadow-sm border border-neutral-200 p-4 hover:shadow-md hover:border-primary-300 hover:-translate-y-0.5 transition-all cursor-pointer group"
+  class="bg-white rounded-lg border border-slate-200/90 p-3 hover:border-slate-300 hover:shadow-xs transition-all cursor-pointer group select-none relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"
   (click)="navigateToDetail()"
   (keydown.enter)="navigateToDetail()"
   tabindex="0"
   role="button"
   [attr.aria-label]="'Tâche: ' + task.title + ', priorité ' + priorityLabel + (isOverdue ? ', en retard' : '')">
-  <div class="flex items-center justify-between mb-3">
-    <span [class]="priorityClass + ' px-2 py-1 rounded text-xs font-semibold'" [attr.aria-label]="'Priorité: ' + priorityLabel">
-      {{ priorityLabel }}
-    </span>
-    @if (task.aiGenerated) {
-      <span class="px-2 py-1 bg-gradient-to-r from-secondary-100 to-secondary-200 text-secondary-700 rounded text-xs font-semibold">IA</span>
+  
+  <!-- Header: Priority & AI Badge & Estimate -->
+  <div class="flex items-center justify-between gap-2 mb-2">
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <span 
+        [class]="priorityClass + ' border px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase font-mono'" 
+        [attr.aria-label]="'Priorité: ' + priorityLabel"
+      >
+        {{ priorityLabel }}
+      </span>
+
+      @if (task.aiGenerated) {
+        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded text-[10px] font-semibold tracking-wide font-mono" title="Généré par IA">
+          <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          IA
+        </span>
+      }
+    </div>
+
+    @if (task.estimatedDays) {
+      <span class="text-[11px] font-mono tabular-nums text-slate-500 font-semibold bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100" title="Charge estimée">
+        {{ task.estimatedDays }}j
+      </span>
     }
   </div>
+
+  <!-- Task Title -->
+  <h3 class="text-xs font-semibold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2 line-clamp-2">
+    {{ task.title }}
+  </h3>
   
   <!-- Labels -->
   @if (task.labels && task.labels.length > 0) {
     <div class="flex flex-wrap gap-1 mb-2">
       @for (label of task.labels; track label.id) {
         <span 
-          class="px-1.5 py-0.5 rounded-full text-[10px] font-bold text-white shadow-sm"
-          [style.background-color]="label.color"
+          class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-50 border border-slate-200 text-slate-700"
         >
+          <span class="w-1.5 h-1.5 rounded-full" [style.background-color]="label.color"></span>
           {{ label.name }}
         </span>
       }
     </div>
   }
 
-  <h3 class="text-sm font-semibold text-neutral-900 mb-3 group-hover:text-primary-600 transition-colors">{{ task.title }}</h3>
-  
+  <!-- Footer: Due Date & Assignee -->
   @if (task.dueDate || task.assignedToName) {
-    <div class="flex items-center gap-4 text-xs text-neutral-600">
+    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
       @if (task.dueDate) {
-        <div [class]="isOverdue ? 'text-danger-600' : ''" class="flex items-center gap-1" [attr.aria-label]="isOverdue ? 'Date dépassée' : ''">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        <div 
+          [class]="isOverdue ? 'text-red-600 font-semibold bg-red-50/70 border-red-200 px-1.5 py-0.5 rounded border' : 'text-slate-500'" 
+          class="flex items-center gap-1 text-[11px] font-mono tabular-nums" 
+          [attr.aria-label]="isOverdue ? 'Date dépassée' : 'Date d\'échéance'"
+        >
+          <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
           </svg>
           <span>{{ task.dueDate | date:'dd/MM/yyyy' }}</span>
         </div>
+      } @else {
+        <div></div>
       }
+
       @if (task.assignedToName) {
-        <div class="flex items-center gap-1">
-          <div class="w-5 h-5 bg-gradient-to-br from-primary-400 to-secondary-400 rounded-full flex items-center justify-center text-white text-xs font-bold">
+        <div class="flex items-center gap-1 text-slate-700 font-medium ml-auto">
+          <div class="w-4.5 h-4.5 bg-slate-800 text-white rounded flex items-center justify-center text-[9px] font-mono font-bold" [title]="task.assignedToName">
             {{ task.assignedToName.charAt(0).toUpperCase() }}
           </div>
-          <span>{{ task.assignedToName }}</span>
+          <span class="truncate max-w-[90px] text-[11px] text-slate-600">{{ task.assignedToName }}</span>
         </div>
       }
     </div>

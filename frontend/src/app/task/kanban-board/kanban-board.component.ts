@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CdkDragDrop, moveItemInArray, transferArrayItem, DragDropModule } from '@angular/cdk/drag-drop';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -26,7 +26,7 @@ interface Column {
   templateUrl: './kanban-board.component.html',
   styleUrls: ['./kanban-board.component.scss'],
   standalone: true,
-  imports: [CommonModule, DragDropModule, MatDialogModule, MatButtonModule, MatCardModule, MatIconModule, MatProgressSpinnerModule, TaskCardComponent]
+  imports: [CommonModule, RouterLink, DragDropModule, MatDialogModule, MatButtonModule, MatCardModule, MatIconModule, MatProgressSpinnerModule, TaskCardComponent]
 })
 export class KanbanBoardComponent implements OnInit {
   projectId: string = '';
@@ -37,6 +37,40 @@ export class KanbanBoardComponent implements OnInit {
   ];
   loading = false;
   generations: GeminiGenerationResponse[] = [];
+
+  get totalTasksCount(): number {
+    return this.columns.reduce((sum, col) => sum + col.tasks.length, 0);
+  }
+
+  get totalEstimatedDays(): number {
+    return this.columns.reduce((sum, col) => sum + this.getColumnEstimatedDays(col), 0);
+  }
+
+  getColumnEstimatedDays(column: Column): number {
+    return column.tasks.reduce((sum, task) => sum + (task.estimatedDays || 0), 0);
+  }
+
+  getColumnEmptyText(status: string): { title: string; hint: string } {
+    switch (status) {
+      case 'TODO':
+        return {
+          title: 'Aucune tâche en attente',
+          hint: 'Déposez vos livrables prêts à être traités ou générez-les avec l\'IA.'
+        };
+      case 'IN_PROGRESS':
+        return {
+          title: 'Aucun travail en cours',
+          hint: 'Glissez une tâche ici dès qu\'un étudiant ou binôme commence la réalisation.'
+        };
+      case 'DONE':
+        return {
+          title: 'Aucun livrable terminé',
+          hint: 'Les tâches validées et finalisées apparaîtront ici pour revue.'
+        };
+      default:
+        return { title: 'Aucune tâche', hint: 'Colonne vide.' };
+    }
+  }
 
   constructor(
     private route: ActivatedRoute,

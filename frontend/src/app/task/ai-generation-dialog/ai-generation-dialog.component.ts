@@ -21,6 +21,13 @@ export class AiGenerationDialogComponent implements OnInit {
   loading = false;
   error: string | null = null;
 
+  quickPrompts = [
+    { label: 'Architecture & Base de données', text: 'Conception de l\'architecture backend, modèle relationnel PostgreSQL, scripts de migration Flyway et sécurisation JWT.' },
+    { label: 'Développement API REST', text: 'Implémentation des endpoints REST Spring Boot, services métier, validation des DTOs et gestion centralisée des erreurs.' },
+    { label: 'Interface Angular & UX', text: 'Développement de l\'interface utilisateur Angular 21, formulaires réactifs, intégration TailwindCSS et gestion des états.' },
+    { label: 'Tests & Documentation', text: 'Rédaction des tests unitaires et d\'intégration, documentation OpenAPI/Swagger, et rédaction du mémoire académique.' }
+  ];
+
   constructor(
     private aiService: AIService,
     public dialogRef: MatDialogRef<AiGenerationDialogComponent>,
@@ -28,6 +35,11 @@ export class AiGenerationDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {}
+
+  applyPrompt(text: string): void {
+    this.description = text;
+    this.formErrors = {};
+  }
 
   generate(): void {
     this.formErrors = {};
